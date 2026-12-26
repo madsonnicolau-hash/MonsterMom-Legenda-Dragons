@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MonsterMom: Legends &amp; Dragons</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot"><div class="bsp"></div><b>MONSTERMOM</b><small>Carregando o mundo…</small></div>
+<div id="app">
+<div id="title" hidden><canvas id="tc" width="1600" height="900"></canvas><div id="tmenu"><button class="big" id="tContinue">▶ Continuar</button><button class="big alt" id="tNew">🆕 Novo jogo</button><div id="trow"><button id="tMus">🎵 Música: ligada</button><button id="tQual">⚙️ Qualidade: Auto</button><button id="tFs">⛶ Tela cheia</button><button id="tRot">🔄 Paisagem</button></div></div><div id="tver">Toque num botão para começar · v1.0</div></div>
+<div id="load" hidden><canvas id="lc" width="1600" height="900"></canvas></div>
+<div id="intro" hidden><canvas id="ic" width="1600" height="900"></canvas><button class="spick" data-i="0" style="left:29%"></button><button class="spick" data-i="1" style="left:42.5%"></button><button class="spick" data-i="2" style="left:56%"></button><div id="imenu"><label id="ihcl"><input type="checkbox" id="ihc"> 💀 Modo Hardcore (monstros derrotados somem)</label><button class="big" id="iGo" disabled>Escolha um monstro</button></div></div>
+<h1>🔴 Caçador de Monstros</h1>
+<div id="start" hidden><div>Escolha seu primeiro monstro:</div><div class="opts" id="opts"></div><label class="hint" style="display:flex;gap:6px;align-items:center;justify-content:center"><input type="checkbox" id="hc"> 💀 Modo Hardcore: monstros derrotados somem para sempre</label></div>
+<div id="top" hidden><div><span id="balls"></span></div><div id="team"></div></div>
+<div id="wrap" hidden><canvas id="c" width="1024" height="1024"></canvas><div id="side"><button id="sideT" title="Menu"><b>☰</b><span>Menu</span></button><button id="qstb" title="Missões"><b>📜</b><span>Missões</span></button><button id="invb" title="Inventário"><b>🎒</b><span>Inventário</span></button><button id="dexb" title="Pokédex"><b>📖</b><span>Pokédex</span></button><button id="idb" title="Carteirinha"><b>🪪</b><span>Carteirinha</span></button><button id="musb" title="Música"><b>🎵</b><span>Música</span></button><button id="setb" title="Configurações"><b>⚙️</b><span>Configurações</span></button><button id="admb" title="Menu ADM"><b>🛠️</b><span>Menu ADM</span></button><button id="fs" title="Tela cheia"><b>⛶</b><span>Tela cheia</span></button><button id="rotb" title="Forçar paisagem"><b>🔄</b><span>Forçar paisagem</span></button><button id="reset" title="Novo jogo"><b>↺</b><span>Novo jogo</span></button></div><div id="toast"></div><button id="cutSkip" hidden>⏭ Pular</button><div id="fps" hidden></div></div>
+<div id="ctl" hidden><div id="stick"><div id="knob"></div></div><button id="runb" title="Correr">🏃</button></div>
+<div class="hint" id="hint" hidden>Joystick ou WASD/setas. Ande no mato escuro para achar monstros. Entre na casa 🏠 e use a mesa de cura.</div>
+<div id="dex" class="pan" hidden><h2>📖 Pokédex</h2><div class="hint" id="dexCnt"></div><div class="tr" id="dexTabs"></div><div id="dexGrid"></div><div id="dexDet"></div><button class="alt" data-close>Fechar</button></div>
+<div id="mkt" class="pan" hidden><h2>🛍️ Mercado</h2><div class="ar"><b id="mktC"></b><span class="hint" id="mktMsg"></span></div><div class="tr" id="mktTabs"></div><div id="mktList"></div><button class="alt" data-close>Fechar</button></div>
+<div id="set" class="pan" hidden><h2>⚙️ Configurações</h2><div class="hint" style="text-align:left">Qualidade gráfica (mapa, texturas e polígonos dos monstros):</div><div class="it" id="setQ"></div><div class="hint" id="setInfo"></div><div class="tr"><button id="set3d"></button><button id="setFps"></button></div><div class="tr"><button id="setSfx"></button></div><div class="ar"><span>Volume dos efeitos</span><input id="setSv" type="range" min="0" max="100" value="70"></div><div class="hint">Se o jogo ficar lento, escolha Baixa ou desligue o 3D. No modo Auto, o jogo reduz a qualidade sozinho ao perceber lentidão.</div><button class="alt" data-close>Fechar</button></div>
+<div id="dlg" class="pan" hidden><h2 id="dlgT"></h2><p id="dlgX" style="margin:0;white-space:pre-line;line-height:1.5"></p><div class="tr"><button id="dlgOk">Continuar</button><button id="dlgNo" class="alt">Agora não</button></div></div>
+<div id="qst" class="pan" hidden><h2>📜 Diário de Missões</h2><div id="qCur"></div><div id="qSeals" class="tr"></div><div class="hint" id="qLog"></div><button class="alt" data-close>Fechar</button></div>
+<div id="mus" class="pan" hidden><h2>🎵 Música</h2><div class="tr"><button id="musPlay">⏸ Pausar</button></div><div class="ar"><span>Volume</span><input id="musVol" type="range" min="0" max="100" value="50"></div><div class="hint" id="musSrc"></div><div class="tr"><button id="musGame">🎼 Música do jogo</button><button id="musFile">📂 Minha música</button></div><input id="musPick" type="file" accept="audio/*,.m4a,.mp3,.ogg,.wav" hidden><div class="hint">A música que você escolher fica só neste aparelho. O jogo não inclui trilhas com direitos autorais.</div><button class="alt" data-close>Fechar</button></div>
+<div id="shop" class="pan" hidden><h2>👕 Loja de Roupas</h2><canvas id="prev" width="220" height="250"></canvas><div id="shopRows"></div><div class="tr"><button id="shopSpin">⟳ Girar</button><button id="shopRand">🎲 Aleatório</button></div><button class="alt" data-close>Pronto</button></div>
+<div id="adm" class="pan" hidden><h2>🛠️ Menu ADM</h2><div class="hint">Mude o nível de qualquer monstro do seu time (1 a 100).</div><div id="admTeam"></div><div id="admRow"><select id="admSp"></select><input id="admLv" type="number" min="1" max="100" value="30"></div><div class="tr"><button id="admAdd">➕ Adicionar ao time</button><button id="admFight">⚔️ Enfrentar</button></div><div class="tr"><button id="admAst">🐉 Dar Astorof Nv50</button><button id="admHeal">❤️ Curar tudo</button><button id="admBalls">🔴 +99 bolas</button><button id="admFruit">🍎 +10 frutas</button><button id="admQ">⏭ Pular missão</button><button id="admSeals">🏅 Todos os selos</button><button id="admCuts">🎬 Ver cutscenes</button><button id="admDex">📖 Completar Pokédex</button><button id="admCoins">🪙 +1000 moedas</button></div><button class="alt" data-close>Fechar</button></div>
+<div id="inv" class="pan" hidden><h2>🎒 Inventário</h2><div class="it" id="invItems"></div><div class="hint" id="invHint"></div><div class="tr" id="invTeam"></div><button class="alt" data-close>Fechar</button></div>
+<div id="idc" class="pan" hidden><div id="idcard"><div class="ch"><span>🔴 LIGA DOS CAÇADORES</span><b id="cRank"></b></div><div class="cb"><div class="av">🧑‍🎒</div><div class="ci"><input id="cName" maxlength="14" aria-label="Nome do caçador"><div id="cId"></div><div id="cSince"></div></div></div><div class="cs" id="cStats"></div></div><button class="alt" data-close>Fechar</button></div>
+<div id="over" hidden><h2>💀 Você foi derrotado!</h2><p id="overTxt"></p><button id="again"></button><button class="alt" id="newg">🔁 Novo jogo</button></div>
+<div id="battle" hidden>
+<div id="arena">
+<div class="side foe"><div class="plate" id="foeInfo"></div><div class="em" id="foeEm"></div><i class="pad"></i></div>
+<div class="side me"><div class="em" id="meEm"></div><i class="pad"></i><div class="plate" id="meInfo"></div></div>
+<div id="ballfx" hidden>🔴</div>
+</div>
+<div id="log"></div>
+<div class="acts"><button id="bAtk">⚔️ Atacar</button><button id="bSp">✨ Especial</button><button id="bBall">🔴 Bola</button><button id="bRun">🏃 Fugir</button></div>
+<div class="acts" id="acts2"><div id="mv"><button data-m="0"></button><button data-m="1"></button><button data-m="2"></button><button data-m="3"></button></div><div id="ac"><button id="bBall2">🔴 Bola</button><button id="bBallSw" title="Trocar tipo de bola">⇄</button><button id="bFruit">🍎 Fruta</button><button id="bRun2">🏃 Fugir</button></div></div>
+<div class="hint">Toque num monstro do time para trocar (gasta o turno).</div>
+</div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="game-1-base.js"></script>
+<script src="game-2-mundo.js"></script>
+<script src="game-3-sistemas.js"></script>
+<script src="game-4-cutscenes.js"></script>
+<script src="game-5-telas.js"></script>
+<script src="game-6-monstros.js"></script>
+
+</body>
+</html>
