@@ -51,6 +51,24 @@ jobs:
           fs.writeFileSync(manifest, xml.replace('<activity', '<activity\n            android:screenOrientation="sensorLandscape"'));
           fs.copyFileSync('android-extra/MainActivity.java',
             'android/app/src/main/java/com/monstermom/legends/MainActivity.java');
+          // Ícone do jogo (usa o icon.png enviado ao repositório)
+          if (fs.existsSync('icon.png')) {
+            const res = 'android/app/src/main/res';
+            for (const d of ['drawable-nodpi', 'mipmap-xxxhdpi', 'mipmap-anydpi-v26']) fs.mkdirSync(`${res}/${d}`, { recursive: true });
+            fs.copyFileSync('icon.png', `${res}/drawable-nodpi/game_icon_bg.png`);
+            fs.copyFileSync('icon.png', `${res}/mipmap-xxxhdpi/game_icon.png`);
+            fs.writeFileSync(`${res}/mipmap-anydpi-v26/game_icon.xml`,
+              '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">' +
+              '<background android:drawable="@drawable/game_icon_bg"/>' +
+              '<foreground android:drawable="@android:color/transparent"/></adaptive-icon>');
+            let m = fs.readFileSync(manifest, 'utf8');
+            for (const [a, n] of [['icon', 'ic_launcher'], ['roundIcon', 'ic_launcher_round']]) {
+              const de = `android:${a}="@mipmap/${n}"`;
+              if (!m.includes(de)) throw new Error('Ícone não encontrado no AndroidManifest: ' + de);
+              m = m.replace(de, `android:${a}="@mipmap/game_icon"`);
+            }
+            fs.writeFileSync(manifest, m);
+          }
           FIM
           cat > android-extra/MainActivity.java <<'FIM'
           package com.monstermom.legends;
